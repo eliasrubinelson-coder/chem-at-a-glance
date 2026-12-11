@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States of Matter and Density | Chemistry at a Glance</title>
+<meta name="description" content="A particle animation of solids, liquids, and gases, with the effects of temperature and pressure and density problems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2036%2036%22%3E%3Crect%20width=%2236%22%20height=%2236%22%20rx=%229%22%20fill=%22%231f5fc9%22/%3E%3Cpath%20d=%22M14%208h8M15.5%208v8L9.5%2026.5A2.5%202.5%200%200%200%2011.7%2030h12.6a2.5%202.5%200%200%200%202.2-3.5L20.5%2016V8%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M12.2%2022h11.6l2.5%204.6a1.6%201.6%200%200%201-1.4%202.4H11.1a1.6%201.6%200%200%201-1.4-2.4z%22%20fill=%22%23fff%22%20opacity=%22.85%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#1f5fc9"/><path d="M14 8h8M15.5 8v8L9.5 26.5A2.5 2.5 0 0 0 11.7 30h12.6a2.5 2.5 0 0 0 2.2-3.5L20.5 16V8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.2 22h11.6l2.5 4.6a1.6 1.6 0 0 1-1.4 2.4H11.1a1.6 1.6 0 0 1-1.4-2.4z" fill="#fff" opacity=".85"/></svg>
+      <span><span class="brand-name">Chemistry at a Glance</span><span class="brand-sub">Training guide for new lab scientists</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Modules</button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Modules">
+    <ol class="wrap">
+      <li><a href="index.html" title="Lab Safety and Equipment"><span class="num">1</span>Safety</a></li>
+      <li><a href="matter.html" aria-current="page" title="States of Matter and Density"><span class="num">2</span>Matter</a></li>
+      <li><a href="heating.html" title="Heating Curves and Calorimetry"><span class="num">3</span>Heating</a></li>
+      <li><a href="gases.html" title="Gas Laws and Kinetic Theory"><span class="num">4</span>Gas Laws</a></li>
+      <li><a href="atoms.html" title="Atomic Structure"><span class="num">5</span>Atoms</a></li>
+      <li><a href="bonding.html" title="Electrons, Trends, and Bonding"><span class="num">6</span>Bonding</a></li>
+      <li><a href="connections.html" title="Connections and References"><span class="num">7</span>Connections</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="module-head">
+    <p class="kicker">Module 2 of 7 &middot; U1.1</p>
+    <h1>States of Matter and Density</h1>
+  </header>
+
+  <section class="card" aria-labelledby="particles-h">
+    <h2 id="particles-h"><span class="sec">2.1</span>Particle model of solids, liquids, and gases</h2>
+    <p class="sim-note">Each panel is a separate sample made of the same kind of particle. The slider changes the temperature of all three. <b>Compress gas</b> pushes a piston down on the gas box only.</p>
+    <div id="matterSim">
+      <div class="sim-panels">
+        <figure class="sim-panel">
+          <canvas id="solidCanvas" role="img" aria-label="Solid: particles packed in a fixed, orderly lattice, each vibrating in place"></canvas>
+          <figcaption>Solid</figcaption>
+        </figure>
+        <figure class="sim-panel">
+          <canvas id="liquidCanvas" role="img" aria-label="Liquid: particles close together that slide past each other and fill the bottom of the container"></canvas>
+          <figcaption>Liquid</figcaption>
+        </figure>
+        <figure class="sim-panel">
+          <canvas id="gasPanelCanvas" role="img" aria-label="Gas: particles far apart moving fast in random directions, under a movable piston"></canvas>
+          <figcaption>Gas</figcaption>
+        </figure>
+      </div>
+      <div class="controls">
+        <div class="slider">
+          <div class="slider-head"><label for="matterTemp">Temperature</label><output id="matterTempOut" for="matterTemp">speed ×1.00</output></div>
+          <input type="range" id="matterTemp" min="5" max="100" step="1" value="40">
+          <div class="range-ends" aria-hidden="true"><span>Colder</span><span>Hotter</span></div>
+        </div>
+        <button type="button" class="btn" id="compressBtn" aria-pressed="false">Compress gas</button>
+        <button type="button" class="btn secondary" id="matterPause">Pause</button>
+      </div>
+      <p class="sim-status" id="compressStatus" aria-live="polite">Gas box volume: 100%.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="compare-h">
+    <h2 id="compare-h"><span class="sec">2.2</span>Comparing the three states</h2>
+    <div class="table-wrap">
+      <table class="sheet stack">
+        <thead><tr><th scope="col">State</th><th scope="col">Particle arrangement</th><th scope="col">Particle motion</th><th scope="col">Compressibility</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Solid</th>
+            <td>Packed tightly in a fixed, orderly pattern.</td>
+            <td>Vibrate in place. They do not move past each other, so a solid keeps its shape.</td>
+            <td>Almost none, because the particles are already touching.</td>
+          </tr>
+          <tr>
+            <th scope="row">Liquid</th>
+            <td>Close together, but not locked in fixed positions.</td>
+            <td>Slide past each other, so a liquid flows and takes the shape of its container.</td>
+            <td>Almost none, because there is very little space between particles.</td>
+          </tr>
+          <tr>
+            <th scope="row">Gas</th>
+            <td>Far apart, spread out to fill the whole container.</td>
+            <td>Move fast in straight lines and random directions until they collide.</td>
+            <td>Very compressible, because a gas is mostly empty space.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tp-h">
+    <h2 id="tp-h"><span class="sec">2.3</span>Effects of temperature and pressure</h2>
+    <div>
+      <p><b>Temperature:</b> Raising the temperature increases the particles' average kinetic energy, so they move faster. With enough energy, particles overcome the attractions between them and the substance changes phase, such as melting or boiling.</p>
+      <p><b>Pressure:</b> Raising the pressure pushes gas particles closer together, so the gas takes up less volume. High enough pressure can turn a gas into a liquid. Pressure barely changes solids and liquids because their particles are already close together.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="density-h">
+    <h2 id="density-h"><span class="sec">2.4</span>Density</h2>
+    <p class="formula" role="math" aria-label="Density equals mass divided by volume"><i>D</i> = <span class="frac"><span><i>m</i></span><span><i>V</i></span></span></p>
+    <p class="formula-legend">D = density (g/cm³ or g/mL) · m = mass (g) · V = volume (cm³ or mL)</p>
+    <div>
+      <p><b>Density</b> is the mass of a substance in each unit of volume. Solids are usually measured in g/cm³ and liquids in g/mL, and 1 mL = 1 cm³. Each pure substance has its own density, so density can help identify an unknown. To find the volume of an irregular object, use <b>water displacement</b>: the rise in the water level equals the object's volume.</p>
+    </div>
+    <div class="ref">
+      <p class="ref-title">Reference data: densities of some metals (g/cm³, near room temperature)</p>
+      <dl class="ref-grid">
+        <div><dt>Magnesium</dt><dd>1.74</dd></div>
+        <div><dt>Aluminum</dt><dd>2.70</dd></div>
+        <div><dt>Titanium</dt><dd>4.51</dd></div>
+        <div><dt>Zinc</dt><dd>7.14</dd></div>
+        <div><dt>Iron</dt><dd>7.87</dd></div>
+        <div><dt>Copper</dt><dd>8.96</dd></div>
+        <div><dt>Silver</dt><dd>10.5</dd></div>
+        <div><dt>Lead</dt><dd>11.3</dd></div>
+        <div><dt>Gold</dt><dd>19.3</dd></div>
+      </dl>
+    </div>
+    <div class="problem">
+      <p class="problem-label">Problem 1 · Density of a block</p>
+      <p class="problem-text">A metal block is 54.0 g and 20.0 cm³. Find its density and identify the metal.</p>
+      <div class="solution"><p><span class="step">Formula:</span> D = m / V</p><p><span class="step">Numbers:</span> D = 54.0 g / 20.0 cm<sup>3</sup></p><p><span class="step">Answer:</span> D = 2.70 g/cm<sup>3</sup>, which matches <b>aluminum</b> (2.70 g/cm<sup>3</sup>)</p><p><span class="step">Meaning:</span> Every cubic centimeter of the block has a mass of 2.70 g, and that density matches aluminum in the table.</p></div>
+    </div>
+    <div class="problem">
+      <p class="problem-label">Problem 2 · Density by water displacement</p>
+      <p class="problem-text">An irregular 89.6 g sample raises water in a graduated cylinder from 50.0 mL to 60.0 mL. Find its density and identify the metal.</p>
+      <div class="solution"><p><span class="step">Formula:</span> V = V<sub>final</sub> − V<sub>initial</sub>, then D = m / V</p><p><span class="step">Numbers:</span> V = 60.0 mL − 50.0 mL = 10.0 mL; D = 89.6 g / 10.0 mL</p><p><span class="step">Answer:</span> D = 8.96 g/mL, which matches <b>copper</b> (8.96 g/cm<sup>3</sup>, and 1 mL = 1 cm<sup>3</sup>)</p><p><span class="step">Meaning:</span> The sample pushed aside 10.0 mL of water, so its volume is 10.0 mL, and its density matches copper.</p></div>
+    </div>
+  </section>
+
+  <aside class="connects" aria-labelledby="connects-h">
+    <h2 id="connects-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Connects to</h2>
+    <div>
+      <p>The <a href="heating.html">heating curve</a> shows the phase changes between these three states. The <a href="gases.html">gas laws</a> explain the compress button with particle collisions. <a href="atoms.html">Atomic structure</a> helps explain why some metals are denser than others: their atoms are heavier for their size.</p>
+    </div>
+  </aside>
+
+  <nav class="pager" aria-label="Back and next module">
+    <a class="back" href="index.html"><span class="dir">&larr; Back</span><span class="ttl">Lab Safety and Equipment</span></a>
+    <a class="next" href="heating.html"><span class="dir">Next &rarr;</span><span class="ttl">Heating Curves and Calorimetry</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Chemistry at a Glance &middot; a training guide for new lab scientists &middot; Honors Chemistry end of semester project</p></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

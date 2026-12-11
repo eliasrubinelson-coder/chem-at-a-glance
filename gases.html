@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Laws and Kinetic Theory | Chemistry at a Glance</title>
+<meta name="description" content="Kinetic molecular theory, a gas simulation, gas law graphs, and combined, ideal, and partial pressure problems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2036%2036%22%3E%3Crect%20width=%2236%22%20height=%2236%22%20rx=%229%22%20fill=%22%231f5fc9%22/%3E%3Cpath%20d=%22M14%208h8M15.5%208v8L9.5%2026.5A2.5%202.5%200%200%200%2011.7%2030h12.6a2.5%202.5%200%200%200%202.2-3.5L20.5%2016V8%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M12.2%2022h11.6l2.5%204.6a1.6%201.6%200%200%201-1.4%202.4H11.1a1.6%201.6%200%200%201-1.4-2.4z%22%20fill=%22%23fff%22%20opacity=%22.85%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#1f5fc9"/><path d="M14 8h8M15.5 8v8L9.5 26.5A2.5 2.5 0 0 0 11.7 30h12.6a2.5 2.5 0 0 0 2.2-3.5L20.5 16V8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.2 22h11.6l2.5 4.6a1.6 1.6 0 0 1-1.4 2.4H11.1a1.6 1.6 0 0 1-1.4-2.4z" fill="#fff" opacity=".85"/></svg>
+      <span><span class="brand-name">Chemistry at a Glance</span><span class="brand-sub">Training guide for new lab scientists</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Modules</button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Modules">
+    <ol class="wrap">
+      <li><a href="index.html" title="Lab Safety and Equipment"><span class="num">1</span>Safety</a></li>
+      <li><a href="matter.html" title="States of Matter and Density"><span class="num">2</span>Matter</a></li>
+      <li><a href="heating.html" title="Heating Curves and Calorimetry"><span class="num">3</span>Heating</a></li>
+      <li><a href="gases.html" aria-current="page" title="Gas Laws and Kinetic Theory"><span class="num">4</span>Gas Laws</a></li>
+      <li><a href="atoms.html" title="Atomic Structure"><span class="num">5</span>Atoms</a></li>
+      <li><a href="bonding.html" title="Electrons, Trends, and Bonding"><span class="num">6</span>Bonding</a></li>
+      <li><a href="connections.html" title="Connections and References"><span class="num">7</span>Connections</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="module-head">
+    <p class="kicker">Module 4 of 7 &middot; U1.3</p>
+    <h1>Gas Laws and Kinetic Theory</h1>
+  </header>
+
+  <section class="card" aria-labelledby="kmt-h">
+    <h2 id="kmt-h"><span class="sec">4.1</span>Kinetic molecular theory</h2>
+    <div>
+      <ol>
+        <li>Gas particles are tiny compared with the space between them, so a gas is mostly empty space.</li>
+        <li>Gas particles move constantly and randomly in straight lines until they hit something.</li>
+        <li>Collisions with other particles and with the walls are elastic: no kinetic energy is lost overall.</li>
+        <li>Gas particles do not attract or repel each other.</li>
+        <li>The average kinetic energy of the particles is proportional to the Kelvin temperature.</li>
+      </ol>
+      <p><b>Pressure</b> is caused by gas particles colliding with the walls of their container. More collisions, or harder collisions, mean higher pressure.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sim-h">
+    <h2 id="sim-h"><span class="sec">4.2</span>Gas simulation</h2>
+    <p class="sim-note">Pressure is calculated from PV = nRT with R = 0.08206 L·atm/mol·K. Each particle stands for 0.001 mol. The walls flash where particles hit them.</p>
+    <canvas id="gasCanvas" role="img" aria-label="Gas particles bouncing inside a cylinder. The right wall is a piston that moves when the volume changes."></canvas>
+    <div class="readout-grid" aria-live="polite">
+      <div class="stat main"><span class="k">Pressure, P</span><span class="v" id="readP">0.985 atm</span></div>
+      <div class="stat"><span class="k">Volume, V</span><span class="v" id="readV">2.50 L</span></div>
+      <div class="stat"><span class="k">Temperature, T</span><span class="v" id="readT">300 K</span></div>
+      <div class="stat"><span class="k">Amount, n</span><span class="v" id="readN">0.100 mol</span></div>
+    </div>
+    <div class="slider-row">
+      <div class="slider">
+        <div class="slider-head"><label for="gasT">Temperature</label><output id="gasTOut" for="gasT">300 K</output></div>
+        <input type="range" id="gasT" min="100" max="600" step="10" value="300">
+        <p class="cap">Sets particle speed, which grows with √T.</p>
+      </div>
+      <div class="slider">
+        <div class="slider-head"><label for="gasV">Volume</label><output id="gasVOut" for="gasV">2.5 L</output></div>
+        <input type="range" id="gasV" min="1.0" max="5.0" step="0.1" value="2.5">
+        <p class="cap">Moves the piston; box width is proportional to V.</p>
+      </div>
+      <div class="slider">
+        <div class="slider-head"><label for="gasN">Amount</label><output id="gasNOut" for="gasN">100 particles</output></div>
+        <input type="range" id="gasN" min="10" max="200" step="1" value="100">
+        <p class="cap">Adds or removes particles (1 particle = 0.001 mol).</p>
+      </div>
+    </div>
+    <div class="sim-actions">
+      <button type="button" class="btn" id="recordBtn">Record point</button>
+      <button type="button" class="btn secondary" id="clearBtn">Clear</button>
+      <button type="button" class="btn secondary" id="gasPause">Pause</button>
+    </div>
+    <div class="record-area">
+      <div>
+        <p class="ref-title">Recorded pressure vs. volume</p>
+        <div class="chart-box small"><canvas id="recordChart" role="img" aria-label="Scatter plot of the recorded pressure and volume points"></canvas></div>
+      </div>
+      <div>
+        <p class="ref-title">Recorded points</p>
+        <ol class="record-list" id="recordList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="graphs-h">
+    <h2 id="graphs-h"><span class="sec">4.3</span>Gas law graphs</h2>
+    <p class="note"><b>Temperatures must be in kelvin:</b> K = °C + 273.</p>
+
+    <article class="graph-card">
+      <div>
+        <h3>Boyle's law: pressure vs. volume</h3>
+        <p class="chart-meta"><span class="eq">P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub></span><span><b>Held constant:</b> n = 0.100 mol, T = 300 K</span></p>
+        <div class="chart-box"><canvas id="boyleChart" role="img" aria-label="Pressure versus volume: a curve that falls steeply at small volumes and levels off at large volumes"></canvas></div>
+        <details class="data"><summary>Data table</summary><div id="boyleTable"></div></details>
+      </div>
+      <div>
+        <p>As volume increases, pressure decreases, so pressure and volume are <b>inversely</b> proportional. Doubling the volume cuts the pressure in half, and P × V stays the same (about 2.46 L·atm here). With more room, the particles hit each part of the wall less often, so the pressure drops.</p>
+      </div>
+    </article>
+
+    <article class="graph-card">
+      <div>
+        <h3>Charles's law: volume vs. temperature</h3>
+        <p class="chart-meta"><span class="eq">V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub></span><span><b>Held constant:</b> n = 0.100 mol, P = 1.00 atm</span></p>
+        <div class="chart-box"><canvas id="charlesChart" role="img" aria-label="Volume versus Kelvin temperature: a straight line through the origin, dashed below 150 K"></canvas></div>
+        <ul class="key" role="list" aria-label="Line key">
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><line class="k-line" x1="1" y1="5" x2="29" y2="5"/></svg>PV = nRT from 150 K to 600 K</li>
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><line class="k-dash" x1="1" y1="5" x2="29" y2="5"/></svg>Extrapolated below 150 K to 0 K</li>
+        </ul>
+        <details class="data"><summary>Data table</summary><div id="charlesTable"></div></details>
+      </div>
+      <div>
+        <p>Volume is <b>directly</b> proportional to Kelvin temperature: doubling T doubles V. The line points to zero volume at 0 K, absolute zero. Hotter particles move faster and push the walls outward, so the gas expands to keep the pressure the same. The dashed part is an extrapolation, because a real gas turns into a liquid before it reaches 0 K.</p>
+      </div>
+    </article>
+
+    <article class="graph-card">
+      <div>
+        <h3>Gay-Lussac's law: pressure vs. temperature</h3>
+        <p class="chart-meta"><span class="eq">P<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>/T<sub>2</sub></span><span><b>Held constant:</b> n = 0.100 mol, V = 2.50 L</span></p>
+        <div class="chart-box"><canvas id="gayChart" role="img" aria-label="Pressure versus Kelvin temperature: a straight line through the origin, dashed below 150 K"></canvas></div>
+        <ul class="key" role="list" aria-label="Line key">
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><line class="k-line" x1="1" y1="5" x2="29" y2="5"/></svg>PV = nRT from 150 K to 600 K</li>
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><line class="k-dash" x1="1" y1="5" x2="29" y2="5"/></svg>Extrapolated below 150 K to 0 K</li>
+        </ul>
+        <details class="data"><summary>Data table</summary><div id="gayTable"></div></details>
+      </div>
+      <div>
+        <p>Pressure is <b>directly</b> proportional to Kelvin temperature. In a rigid container, faster particles hit the walls harder and more often, so the pressure rises. The line extrapolates to zero pressure at 0 K.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="card" aria-labelledby="gasprob-h">
+    <h2 id="gasprob-h"><span class="sec">4.4</span>Gas law problems</h2>
+    <p class="formula strip"><span><span class="frac"><span><i>P</i><sub>1</sub><i>V</i><sub>1</sub></span><span><i>T</i><sub>1</sub></span></span> = <span class="frac"><span><i>P</i><sub>2</sub><i>V</i><sub>2</sub></span><span><i>T</i><sub>2</sub></span></span></span><span class="sep">|</span><span><i>PV</i> = <i>nRT</i></span><span class="sep">|</span><span><i>P</i><sub>total</sub> = <i>P</i><sub>1</sub> + <i>P</i><sub>2</sub> + …</span></p>
+    <div class="problem">
+      <p class="problem-label">Problem 1 · Combined gas law</p>
+      <p class="problem-text">A gas occupies 4.00 L at 1.00 atm and 27.0 °C. Find its volume at 2.00 atm and 127.0 °C.</p>
+      <div class="solution"><p><span class="step">Formula:</span> P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub>, so V<sub>2</sub> = P<sub>1</sub>V<sub>1</sub>T<sub>2</sub> / (P<sub>2</sub>T<sub>1</sub>)</p><p><span class="step">Kelvin:</span> T<sub>1</sub> = 27.0 + 273 = 300. K; T<sub>2</sub> = 127.0 + 273 = 400. K</p><p><span class="step">Numbers:</span> V<sub>2</sub> = (1.00 atm)(4.00 L)(400. K) / [(2.00 atm)(300. K)]</p><p><span class="step">Answer:</span> V<sub>2</sub> = 2.67 L</p><p><span class="step">Meaning:</span> Doubling the pressure alone would halve the volume to 2.00 L, but heating the gas expands it, so it ends at 2.67 L.</p></div>
+    </div>
+    <div class="problem">
+      <p class="problem-label">Problem 2 · Ideal gas law</p>
+      <p class="problem-text">How many moles of gas are in a 5.00 L container at 2.00 atm and 27.0 °C? (R = 0.0821 L·atm/mol·K) The sample's mass is 13.0 g. Find its molar mass and name a gas it could be.</p>
+      <div class="solution"><p><span class="step">Formula:</span> PV = nRT, so n = PV / RT; then molar mass M = mass / n</p><p><span class="step">Numbers:</span> T = 27.0 + 273 = 300. K; n = (2.00 atm)(5.00 L) / [(0.0821 L·atm/mol·K)(300. K)]</p><p><span class="step">Moles:</span> n = 0.406 mol</p><p><span class="step">Molar mass:</span> M = 13.0 g / 0.406 mol = 32.0 g/mol, so the gas could be <b>oxygen, O<sub>2</sub></b> (32.00 g/mol)</p><p><span class="step">Meaning:</span> The container holds 0.406 mol of gas, and a molar mass of 32.0 g/mol matches O<sub>2</sub>.</p></div>
+    </div>
+    <div class="problem">
+      <p class="problem-label">Problem 3 · Dalton's law of partial pressures</p>
+      <p class="problem-text">Hydrogen is collected over water at 25 °C. The total pressure is 760. mmHg and water's vapor pressure at 25 °C is 23.8 mmHg. Find the pressure of the hydrogen.</p>
+      <div class="solution"><p><span class="step">Formula:</span> Dalton’s law: P<sub>total</sub> = P<sub>H<sub>2</sub></sub> + P<sub>H<sub>2</sub>O</sub>, so P<sub>H<sub>2</sub></sub> = P<sub>total</sub> − P<sub>H<sub>2</sub>O</sub></p><p><span class="step">Numbers:</span> P<sub>H<sub>2</sub></sub> = 760. mmHg − 23.8 mmHg</p><p><span class="step">Answer:</span> P<sub>H<sub>2</sub></sub> = 736 mmHg</p><p><span class="step">Meaning:</span> Water vapor makes up 23.8 mmHg of the total, so the hydrogen alone pushes with 736 mmHg.</p></div>
+    </div>
+  </section>
+
+  <aside class="connects" aria-labelledby="connects-h">
+    <h2 id="connects-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Connects to</h2>
+    <div>
+      <p>The compress button on the <a href="matter.html">states of matter</a> page shows why only gases can be squeezed: they are mostly empty space. <a href="atoms.html">Average atomic mass</a> gives the molar masses used in the ideal gas law problem. Temperature as average kinetic energy also explains the sloped segments of the <a href="heating.html">heating curve</a>.</p>
+    </div>
+  </aside>
+
+  <nav class="pager" aria-label="Back and next module">
+    <a class="back" href="heating.html"><span class="dir">&larr; Back</span><span class="ttl">Heating Curves and Calorimetry</span></a>
+    <a class="next" href="atoms.html"><span class="dir">Next &rarr;</span><span class="ttl">Atomic Structure</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Chemistry at a Glance &middot; a training guide for new lab scientists &middot; Honors Chemistry end of semester project</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heating Curves and Calorimetry | Chemistry at a Glance</title>
+<meta name="description" content="A to scale heating curve for water, phase changes and intermolecular forces, specific heat, and calorimetry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2036%2036%22%3E%3Crect%20width=%2236%22%20height=%2236%22%20rx=%229%22%20fill=%22%231f5fc9%22/%3E%3Cpath%20d=%22M14%208h8M15.5%208v8L9.5%2026.5A2.5%202.5%200%200%200%2011.7%2030h12.6a2.5%202.5%200%200%200%202.2-3.5L20.5%2016V8%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M12.2%2022h11.6l2.5%204.6a1.6%201.6%200%200%201-1.4%202.4H11.1a1.6%201.6%200%200%201-1.4-2.4z%22%20fill=%22%23fff%22%20opacity=%22.85%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#1f5fc9"/><path d="M14 8h8M15.5 8v8L9.5 26.5A2.5 2.5 0 0 0 11.7 30h12.6a2.5 2.5 0 0 0 2.2-3.5L20.5 16V8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.2 22h11.6l2.5 4.6a1.6 1.6 0 0 1-1.4 2.4H11.1a1.6 1.6 0 0 1-1.4-2.4z" fill="#fff" opacity=".85"/></svg>
+      <span><span class="brand-name">Chemistry at a Glance</span><span class="brand-sub">Training guide for new lab scientists</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Modules</button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Modules">
+    <ol class="wrap">
+      <li><a href="index.html" title="Lab Safety and Equipment"><span class="num">1</span>Safety</a></li>
+      <li><a href="matter.html" title="States of Matter and Density"><span class="num">2</span>Matter</a></li>
+      <li><a href="heating.html" aria-current="page" title="Heating Curves and Calorimetry"><span class="num">3</span>Heating</a></li>
+      <li><a href="gases.html" title="Gas Laws and Kinetic Theory"><span class="num">4</span>Gas Laws</a></li>
+      <li><a href="atoms.html" title="Atomic Structure"><span class="num">5</span>Atoms</a></li>
+      <li><a href="bonding.html" title="Electrons, Trends, and Bonding"><span class="num">6</span>Bonding</a></li>
+      <li><a href="connections.html" title="Connections and References"><span class="num">7</span>Connections</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="module-head">
+    <p class="kicker">Module 3 of 7 &middot; U1.2</p>
+    <h1>Heating Curves and Calorimetry</h1>
+  </header>
+
+  <section class="card" aria-labelledby="curve-h">
+    <h2 id="curve-h"><span class="sec">3.1</span>Heating curve of water</h2>
+    <p class="chart-sub">10.0 g of water heated from −40 °C to 140 °C at constant pressure, drawn to scale.</p>
+    <div class="readout" id="heatReadout">
+      <span class="r-hint">Hover over or tap the graph to read the heat added, temperature, and phase at any point.</span>
+      <span class="r-item">Segment<b data-r="s"></b></span>
+      <span class="r-item">Heat added<b data-r="q"></b></span>
+      <span class="r-item">Temperature<b data-r="t"></b></span>
+      <span class="r-item">Phase<b data-r="p"></b></span>
+    </div>
+    <div class="chart-box tall">
+      <canvas id="heatingChart" role="img" aria-label="Heating curve for 10.0 g of water. Temperature rises from −40 °C to 0 °C, stays flat at 0 °C while the ice melts, rises to 100 °C, stays flat at 100 °C for a much longer stretch while the water boils, then rises to 140 °C."></canvas>
+    </div>
+    <ul class="key" role="list" aria-label="Segment key">
+      <li><span class="badge">A</span>Solid (ice) warms</li>
+      <li><span class="badge">B</span>Solid + liquid: melting at 0 °C</li>
+      <li><span class="badge">C</span>Liquid water warms</li>
+      <li><span class="badge">D</span>Liquid + gas: boiling at 100 °C</li>
+      <li><span class="badge">E</span>Gas (steam) warms</li>
+    </ul>
+    <p class="chart-note">Values used: c<sub>ice</sub> = 2.09 J/g·°C, ΔH<sub>fus</sub> = 334 J/g, c<sub>water</sub> = 4.184 J/g·°C, ΔH<sub>vap</sub> = 2260 J/g, c<sub>steam</sub> = 2.01 J/g·°C.</p>
+    <details class="data">
+      <summary>Data table for this graph</summary>
+      <div id="heatTable"></div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="segments-h">
+    <h2 id="segments-h"><span class="sec">3.2</span>What happens in each segment</h2>
+    <div class="table-wrap">
+      <table class="sheet stack seg-table">
+        <thead><tr><th scope="col">Segment</th><th scope="col">What's happening</th><th scope="col">Where the energy goes</th><th scope="col">Equation</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">A · Solid</th>
+            <td>Ice warms from −40 °C to 0 °C.</td>
+            <td>Kinetic energy increases, so the molecules vibrate faster and the temperature rises.</td>
+            <td class="eq">q = m · c<sub>ice</sub> · ΔT</td>
+          </tr>
+          <tr>
+            <th scope="row">B · Melting</th>
+            <td>Ice melts at 0 °C. Solid and liquid are both present.</td>
+            <td>Potential energy increases as some intermolecular forces are overcome. Kinetic energy and temperature stay the same.</td>
+            <td class="eq">q = m · ΔH<sub>fus</sub></td>
+          </tr>
+          <tr>
+            <th scope="row">C · Liquid</th>
+            <td>Liquid water warms from 0 °C to 100 °C.</td>
+            <td>Kinetic energy increases, so the molecules move faster.</td>
+            <td class="eq">q = m · c<sub>water</sub> · ΔT</td>
+          </tr>
+          <tr>
+            <th scope="row">D · Boiling</th>
+            <td>Water boils at 100 °C. Liquid and gas are both present.</td>
+            <td>Potential energy increases as the molecules are pulled completely apart. Temperature stays the same.</td>
+            <td class="eq">q = m · ΔH<sub>vap</sub></td>
+          </tr>
+          <tr>
+            <th scope="row">E · Gas</th>
+            <td>Steam warms from 100 °C to 140 °C.</td>
+            <td>Kinetic energy increases, so the gas molecules move faster.</td>
+            <td class="eq">q = m · c<sub>steam</sub> · ΔT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="plateau-h">
+    <h2 id="plateau-h"><span class="sec">3.3</span>Why the plateaus are flat</h2>
+    <div>
+      <p>During a phase change, the added energy goes into overcoming <b>intermolecular forces</b> (IMFs), the attractions between molecules. That raises the molecules' potential energy, not their kinetic energy, so the temperature stays constant until the change is complete.</p>
+      <p>The boiling plateau (D) is about 6.8 times longer than the melting plateau (B). Melting only loosens the hydrogen bonds between water molecules, but boiling must pull the molecules completely apart. Stronger IMFs mean more energy is needed for a phase change.</p>
+      <p>Segments A and E are about twice as steep as C because ice and steam have about half the specific heat of liquid water, so each joule raises their temperature about twice as much.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="q-h">
+    <h2 id="q-h"><span class="sec">3.4</span>Specific heat: q = mcΔT</h2>
+    <p class="formula" role="math" aria-label="q equals m times c times delta T"><i>q</i> = <i>m</i> · <i>c</i> · Δ<i>T</i></p>
+    <p class="formula-legend">q = heat (J) · m = mass (g) · c = specific heat (J/g·°C) · ΔT = final temperature − initial temperature (°C)</p>
+    <div class="problem">
+      <p class="problem-label">Problem 1 · Heating water</p>
+      <p class="problem-text">How much heat is needed to warm 50.0 g of water from 20.0 °C to 80.0 °C? (c = 4.184 J/g·°C)</p>
+      <div class="solution"><p><span class="step">Formula:</span> q = m · c · ΔT</p><p><span class="step">Numbers:</span> ΔT = 80.0 °C − 20.0 °C = 60.0 °C; q = (50.0 g)(4.184 J/g·°C)(60.0 °C)</p><p><span class="step">Answer:</span> q = 12,552 J ≈ 1.26 × 10<sup>4</sup> J (12.6 kJ)</p><p><span class="step">Meaning:</span> The water must absorb 12.6 kJ of heat to warm by 60.0 °C.</p></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="cal-h">
+    <h2 id="cal-h"><span class="sec">3.5</span>Calorimetry</h2>
+    <div class="ref">
+      <p class="ref-title">Reference data: specific heats of some metals (J/g·°C, near room temperature)</p>
+      <dl class="ref-grid">
+        <div><dt>Magnesium</dt><dd>1.02</dd></div>
+        <div><dt>Aluminum</dt><dd>0.897</dd></div>
+        <div><dt>Titanium</dt><dd>0.523</dd></div>
+        <div><dt>Iron</dt><dd>0.449</dd></div>
+        <div><dt>Zinc</dt><dd>0.388</dd></div>
+        <div><dt>Copper</dt><dd>0.385</dd></div>
+        <div><dt>Silver</dt><dd>0.235</dd></div>
+        <div><dt>Lead</dt><dd>0.129</dd></div>
+        <div><dt>Gold</dt><dd>0.129</dd></div>
+      </dl>
+    </div>
+    <div class="problem">
+      <p class="problem-label">Problem 2 · Calorimetry</p>
+      <p class="problem-text">A 200.0 g metal block at 100.0 °C is dropped into 100.0 g of water at 20.0 °C in an insulated calorimeter. Both end at 44.0 °C. Find the metal's specific heat and identify the metal.</p>
+      <div class="solution"><p><span class="step">Formula:</span> Heat lost by the metal = heat gained by the water: −m<sub>metal</sub> · c<sub>metal</sub> · ΔT<sub>metal</sub> = m<sub>water</sub> · c<sub>water</sub> · ΔT<sub>water</sub></p><p><span class="step">Water:</span> q<sub>water</sub> = (100.0 g)(4.184 J/g·°C)(44.0 °C − 20.0 °C) = (100.0 g)(4.184 J/g·°C)(24.0 °C) = 10,041.6 J</p><p><span class="step">Metal:</span> c<sub>metal</sub> = 10,041.6 J / [(200.0 g)(100.0 °C − 44.0 °C)] = 10,041.6 J / [(200.0 g)(56.0 °C)]</p><p><span class="step">Answer:</span> c<sub>metal</sub> = 0.897 J/g·°C, which matches <b>aluminum</b> (0.897 J/g·°C)</p><p><span class="step">Meaning:</span> The metal gave its heat to the water until both reached 44.0 °C, and its specific heat matches aluminum in the table.</p></div>
+    </div>
+  </section>
+
+  <aside class="connects" aria-labelledby="connects-h">
+    <h2 id="connects-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Connects to</h2>
+    <div>
+      <p>Segments B and D are the phase changes between the <a href="matter.html">states of matter</a>. <a href="bonding.html">Electronegativity and polarity</a> explain why water forms strong hydrogen bonds and has such a long boiling plateau. The calorimetry problem uses the <a href="index.html">coffee cup calorimeter</a>.</p>
+    </div>
+  </aside>
+
+  <nav class="pager" aria-label="Back and next module">
+    <a class="back" href="matter.html"><span class="dir">&larr; Back</span><span class="ttl">States of Matter and Density</span></a>
+    <a class="next" href="gases.html"><span class="dir">Next &rarr;</span><span class="ttl">Gas Laws and Kinetic Theory</span></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Chemistry at a Glance &middot; a training guide for new lab scientists &middot; Honors Chemistry end of semester project</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
